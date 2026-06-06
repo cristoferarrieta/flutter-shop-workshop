@@ -1,0 +1,11 @@
+services:
+  flutter-web:
+    build: .
+    container_name: flutter_smoke_workshop
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - /app/.dart_tool
+      - /app/build
+    command: flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
