@@ -1,120 +1,79 @@
 # Flutter Smoke Shop
 
-Aplicación desarrollada para el Live Coding Workshop del curso **Diseño y Programación de Plataformas Móviles**.
+Flutter Smoke Shop es una aplicación Flutter sencilla que demuestra un flujo de catálogo de productos. Permite listar productos, agregarlos mediante un formulario con validaciones y gestionar el estado local de la lista, con retroalimentación visual y manejo del estado vacío.
 
-El objetivo de este proyecto es mostrar los conceptos básicos de Flutter mediante una aplicación sencilla utilizando datos smoke y una estructura fácil de entender para estudiantes que están teniendo su primer contacto con el framework.
+El proyecto está construido con Material Design y widgets reutilizables. Puede ejecutarse como aplicación móvil en Android Emulator o como Flutter Web mediante Docker.
 
-## ¿Qué vamos a ver?
+## Características
 
-Durante el workshop se mostrarán conceptos básicos de Flutter:
+- Listado de productos
+- Formulario para crear productos
+- Validación de formularios
+- Tarjetas reutilizables para productos
+- Manejo de estado vacío
+- Retroalimentación visual con SnackBar
+- Ejecución en Android Emulator
+- Ejecución alternativa con Docker Web
 
-* Estructura de un proyecto Flutter.
-* Widgets y Material Design.
-* Componentes reutilizables.
-* Manejo de estado con `StatefulWidget`.
-* Formularios y validaciones.
-* Listas dinámicas.
-* Retroalimentación visual mediante `SnackBar`.
+## Ejecución rápida
 
-La aplicación representa una pequeña tienda ficticia llamada **Flutter Smoke Shop**.
+### Opción móvil: Android Emulator
 
----
+Esta opción ejecuta la app como aplicación móvil real en un emulador Android. Requiere tener Flutter instalado localmente.
 
-# Requisitos
+```powershell
+flutter pub get
+flutter devices
+flutter run -d emulator-5554
+```
 
-Antes de iniciar asegúrese de tener instalado:
+Si el emulador tiene otro identificador, reemplace `emulator-5554` por el valor mostrado en `flutter devices`.
 
-* Git
-* Docker Desktop
-* Android Studio
-* Android Emulator configurado
-* Android SDK Platform Tools (ADB)
+### Opción alternativa: Docker Web
 
-No es necesario instalar Flutter localmente.
+Esta opción no requiere tener Flutter instalado localmente. Ejecuta la app como Flutter Web dentro de Docker.
 
----
+```powershell
+docker compose up -d --build
+docker compose ps
+```
 
-# Clonar el proyecto
+Abrir:
 
-```bash
-git clone https://github.com/USUARIO/flutter-shop-workshop.git
+```text
+http://localhost:8080
+```
 
+Para detener la aplicación:
+
+```powershell
+docker compose down
+```
+
+Nota: Docker Web es útil como alternativa de ejecución, pero no reemplaza la validación en Android Emulator.
+
+## Requisitos
+
+Para ejecutar como aplicación móvil en Android Emulator:
+
+- Git
+- Flutter stable
+- Android Studio
+- Android Emulator configurado
+
+Para ejecutar con Docker Web:
+
+- Git
+- Docker Desktop
+
+## Clonar el proyecto
+
+```powershell
+git clone https://github.com/cristoferarrieta/flutter-shop-workshop.git
 cd flutter-shop-workshop
 ```
 
----
-
-# Preparar Docker
-
-Construir la imagen:
-
-```bash
-docker compose build
-```
-
-Este proceso puede tardar algunos minutos la primera vez porque Docker debe descargar la imagen base de Flutter.
-
----
-
-# Ejecutar la aplicación
-
-## Paso 1: Iniciar el emulador
-
-Abrir Android Studio.
-
-Ir a:
-
-```text
-More Actions → Virtual Device Manager
-```
-
-Iniciar cualquier dispositivo Android disponible.
-
-Esperar a que el emulador termine de cargar completamente.
-
----
-
-## Paso 2: Verificar el emulador
-
-En una terminal ejecutar:
-
-```bash
-adb devices
-```
-
-Debe aparecer algo similar a:
-
-```text
-emulator-5554    device
-```
-
----
-
-## Paso 3: Verificar Flutter dentro de Docker
-
-```bash
-docker compose run --rm flutter flutter devices
-```
-
-Si todo está correcto, Flutter debería detectar el emulador Android.
-
----
-
-## Paso 4: Ejecutar la aplicación
-
-```bash
-docker compose run --rm flutter flutter run -d emulator-5554
-```
-
-Si el identificador del emulador es diferente, utilizar el que aparece en el comando:
-
-```bash
-flutter devices
-```
-
----
-
-# Estructura del proyecto
+## Estructura del proyecto
 
 ```text
 lib/
@@ -127,114 +86,105 @@ lib/
     └── product_card.dart
 ```
 
-### main.dart
+- `main.dart`: punto de entrada de la aplicación.
+- `models/product.dart`: modelo que representa un producto.
+- `screens/home_screen.dart`: pantalla principal con la lista de productos, el formulario de creación, las validaciones, el estado vacío y los SnackBars.
+- `widgets/product_card.dart`: widget reutilizable para mostrar cada producto.
 
-Punto de entrada de la aplicación.
+## Ejercicios de desarrollo
 
-### product.dart
+Este proyecto se puede extender con cambios pequeños de interfaz y manejo de estado, por ejemplo:
 
-Modelo utilizado para representar los productos.
+- Agregar un nuevo producto inicial
+- Actualizar el diseño de la tarjeta de producto
+- Agregar una validación adicional al formulario
+- Personalizar el mensaje del SnackBar
+- Probar el estado vacío
 
-### home_screen.dart
+## Comandos útiles
 
-Pantalla principal que contiene:
+Ejecutar en Android Emulator:
 
-* Lista de productos.
-* Formulario de creación.
-* Validaciones.
-* Estado vacío.
-* SnackBars.
-
-### product_card.dart
-
-Widget reutilizable utilizado para mostrar cada producto.
-
----
-
-# Actividad del Workshop
-
-Durante el Live Coding realizaremos los siguientes cambios:
-
-### 1. Agregar un nuevo producto
-
-Agregar un nuevo producto a la lista inicial.
-
-### 2. Modificar ProductCard
-
-Cambiar algunos elementos visuales de la tarjeta de productos.
-
-### 3. Agregar una validación
-
-Modificar el formulario para exigir un mínimo de caracteres en el nombre.
-
-### 4. Personalizar el SnackBar
-
-Cambiar el mensaje mostrado cuando se agrega un producto.
-
-### 5. Probar el estado vacío
-
-Eliminar todos los productos usando el botón "Limpiar lista".
-
----
-
-# Comandos útiles
-
-Ver dispositivos:
-
-```bash
-docker compose run --rm flutter flutter devices
+```powershell
+flutter pub get
+flutter devices
+flutter run -d emulator-5554
 ```
 
-Ejecutar la aplicación:
+Ejecutar con Docker Web:
 
-```bash
-docker compose run --rm flutter flutter run -d emulator-5554
+```powershell
+docker compose up -d --build
 ```
 
-Obtener dependencias:
+Ver estado del contenedor:
 
-```bash
-docker compose run --rm flutter flutter pub get
+```powershell
+docker compose ps
 ```
 
-Verificar instalación:
+Ver logs del contenedor:
 
-```bash
-docker compose run --rm flutter flutter doctor
+```powershell
+docker compose logs flutter
 ```
 
----
+Detener Docker:
 
-# Solución de problemas
+```powershell
+docker compose down
+```
+
+Ver dispositivos disponibles para Flutter local:
+
+```powershell
+flutter devices
+```
+
+## Solución de problemas
+
+### Flutter no detecta el emulador
+
+Ejecute:
+
+```powershell
+flutter devices
+```
+
+Si no aparece un dispositivo Android, abra Android Studio y levante un emulador desde Device Manager.
+
+### Flutter no se reconoce como comando
+
+Flutter no está instalado o no está agregado al PATH del sistema. Use Docker Web si no tiene Flutter instalado localmente.
 
 ### Docker no inicia
 
-Verificar que Docker Desktop esté abierto.
+Verifique que Docker Desktop esté abierto antes de ejecutar:
 
-### El emulador no aparece
-
-Ejecutar:
-
-```bash
-adb devices
+```powershell
+docker compose up -d --build
 ```
 
-Si no aparece ningún dispositivo, reiniciar el emulador desde Android Studio.
+### El contenedor no aparece corriendo
 
-### Flutter no detecta el dispositivo
+Ejecute:
 
-Ejecutar:
-
-```bash
-docker compose run --rm flutter flutter devices
+```powershell
+docker compose ps
 ```
 
-### La primera ejecución tarda mucho
+Si el contenedor está detenido, revise los logs desde Docker Desktop o con:
 
-Es normal. Docker debe descargar la imagen de Flutter y preparar las dependencias necesarias.
+```powershell
+docker compose logs flutter
+```
 
----
+### Docker Web funciona, pero no se ve como móvil
 
-# Nota
+Docker ejecuta Flutter Web. Para validar la app como móvil, use Android Emulator.
 
-Este proyecto fue creado únicamente con fines educativos para demostrar conceptos básicos de Flutter durante un workshop académico.
+Opcionalmente, puede usar el modo responsive del navegador para revisar tamaños móviles:
+
+```text
+F12 → Ctrl + Shift + M
+```

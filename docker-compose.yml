@@ -9,21 +9,11 @@ services:
     volumes:
       - .:/workspace
       - flutter_pub_cache:/root/.pub-cache
-      - ${ANDROID_ADB_KEYS_DIR:-adb_keys}:/root/.android
       - flutter_dart_tool:/workspace/.dart_tool
-      - gradle_cache:/root/.gradle
-      - android_ndk_cache:/opt/android-sdk-linux/ndk
-      - android_cmake_cache:/opt/android-sdk-linux/cmake
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     stdin_open: true
     tty: true
-    command: flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080
+    command: sh -c "flutter pub get && flutter run -d web-server --web-hostname 0.0.0.0 --web-port 8080"
 
 volumes:
   flutter_pub_cache:
-  adb_keys:
   flutter_dart_tool:
-  gradle_cache:
-  android_ndk_cache:
-  android_cmake_cache:

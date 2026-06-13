@@ -2,4 +2,10 @@
 build/
 .git/
 .idea/
+.vscode/
 *.iml
+*.log
+.DS_Store
+coverage/
+android/.gradle/
+android/**/build/
