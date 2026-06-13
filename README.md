@@ -1,128 +1,240 @@
 # Flutter Smoke Shop
 
-Mini aplicación Flutter Web para un Live Coding Workshop universitario. El proyecto usa datos smoke/mock y está pensado para explicar Flutter de forma sencilla durante una presentación de 1 hora.
+Aplicación desarrollada para el Live Coding Workshop del curso **Diseño y Programación de Plataformas Móviles**.
 
-## Objetivo del ejemplo
+El objetivo de este proyecto es mostrar los conceptos básicos de Flutter mediante una aplicación sencilla utilizando datos smoke y una estructura fácil de entender para estudiantes que están teniendo su primer contacto con el framework.
 
-La app muestra una tienda ficticia llamada **Flutter Smoke Shop**. Sirve para practicar:
+## ¿Qué vamos a ver?
 
-- estructura básica de un proyecto Flutter
-- widgets de Material Design
-- componentes reutilizables
-- estado local con `StatefulWidget`
-- renderizado de listas
-- validaciones simples
-- empty state
-- retroalimentación visual con `SnackBar`
+Durante el workshop se mostrarán conceptos básicos de Flutter:
 
-No usa backend, Firebase, base de datos, CI/CD ni paquetes extra para la funcionalidad principal.
+* Estructura de un proyecto Flutter.
+* Widgets y Material Design.
+* Componentes reutilizables.
+* Manejo de estado con `StatefulWidget`.
+* Formularios y validaciones.
+* Listas dinámicas.
+* Retroalimentación visual mediante `SnackBar`.
 
-## Requisitos
+La aplicación representa una pequeña tienda ficticia llamada **Flutter Smoke Shop**.
 
-- Git
-- Docker
-- Docker Compose
-- Navegador web
+---
 
-No necesita instalar Flutter localmente. Flutter se ejecuta dentro del contenedor Docker.
+# Requisitos
 
-## Ejecutar con Docker
+Antes de iniciar asegúrese de tener instalado:
 
-### Windows PowerShell
+* Git
+* Docker Desktop
+* Android Studio
+* Android Emulator configurado
+* Android SDK Platform Tools (ADB)
 
-```powershell
-git clone <URL_DEL_REPOSITORIO>
-cd flutter_smoke_workshop
-docker compose up --build
-```
+No es necesario instalar Flutter localmente.
 
-### Linux/macOS
+---
+
+# Clonar el proyecto
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd flutter_smoke_workshop
-docker compose up --build
+git clone https://github.com/USUARIO/flutter-shop-workshop.git
+
+cd flutter-shop-workshop
 ```
 
-Cuando el contenedor termine de iniciar, abra:
+---
+
+# Preparar Docker
+
+Construir la imagen:
+
+```bash
+docker compose build
+```
+
+Este proceso puede tardar algunos minutos la primera vez porque Docker debe descargar la imagen base de Flutter.
+
+---
+
+# Ejecutar la aplicación
+
+## Paso 1: Iniciar el emulador
+
+Abrir Android Studio.
+
+Ir a:
 
 ```text
-http://localhost:8080
+More Actions → Virtual Device Manager
 ```
 
-El primer inicio puede tardar unos minutos porque Docker debe construir la imagen y Flutter debe preparar las dependencias.
+Iniciar cualquier dispositivo Android disponible.
 
-## Ejecutar con Flutter local
+Esperar a que el emulador termine de cargar completamente.
 
-Este paso es opcional. Solo aplica si ya tiene Flutter instalado localmente:
+---
+
+## Paso 2: Verificar el emulador
+
+En una terminal ejecutar:
 
 ```bash
-flutter run -d chrome
+adb devices
 ```
 
-## Estructura principal
+Debe aparecer algo similar a:
+
+```text
+emulator-5554    device
+```
+
+---
+
+## Paso 3: Verificar Flutter dentro de Docker
+
+```bash
+docker compose run --rm flutter flutter devices
+```
+
+Si todo está correcto, Flutter debería detectar el emulador Android.
+
+---
+
+## Paso 4: Ejecutar la aplicación
+
+```bash
+docker compose run --rm flutter flutter run -d emulator-5554
+```
+
+Si el identificador del emulador es diferente, utilizar el que aparece en el comando:
+
+```bash
+flutter devices
+```
+
+---
+
+# Estructura del proyecto
 
 ```text
 lib/
-  main.dart
-  models/
-    product.dart
-  screens/
-    home_screen.dart
-  widgets/
-    product_card.dart
+├── main.dart
+├── models/
+│   └── product.dart
+├── screens/
+│   └── home_screen.dart
+└── widgets/
+    └── product_card.dart
 ```
 
-- `main.dart`: punto de entrada de la app y configuración de `MaterialApp`.
-- `models/product.dart`: modelo simple para representar un producto.
-- `screens/home_screen.dart`: pantalla principal con estado local, formulario, lista y empty state.
-- `widgets/product_card.dart`: componente reutilizable para mostrar cada producto.
+### main.dart
 
-## Actividad sugerida para live coding
+Punto de entrada de la aplicación.
 
-1. Agregar un nuevo producto inicial en `home_screen.dart`.
-2. Cambiar el diseño de `ProductCard`.
-3. Modificar una validación del formulario.
-4. Probar el botón **Limpiar lista**.
-5. Explicar cómo `StatefulWidget` y `setState` actualizan la UI.
+### product.dart
 
-## Solución de problemas
+Modelo utilizado para representar los productos.
 
-### El puerto 8080 está ocupado
+### home_screen.dart
 
-Detenga el proceso que usa el puerto 8080 o cambie el puerto publicado en `docker-compose.yml`:
+Pantalla principal que contiene:
 
-```yaml
-ports:
-  - "8081:8080"
-```
+* Lista de productos.
+* Formulario de creación.
+* Validaciones.
+* Estado vacío.
+* SnackBars.
 
-Luego abra:
+### product_card.dart
 
-```text
-http://localhost:8081
-```
+Widget reutilizable utilizado para mostrar cada producto.
 
-### Docker no responde
+---
 
-Verifique que Docker Desktop o el servicio de Docker esté iniciado.
+# Actividad del Workshop
 
-En Linux puede revisar el servicio con:
+Durante el Live Coding realizaremos los siguientes cambios:
+
+### 1. Agregar un nuevo producto
+
+Agregar un nuevo producto a la lista inicial.
+
+### 2. Modificar ProductCard
+
+Cambiar algunos elementos visuales de la tarjeta de productos.
+
+### 3. Agregar una validación
+
+Modificar el formulario para exigir un mínimo de caracteres en el nombre.
+
+### 4. Personalizar el SnackBar
+
+Cambiar el mensaje mostrado cuando se agrega un producto.
+
+### 5. Probar el estado vacío
+
+Eliminar todos los productos usando el botón "Limpiar lista".
+
+---
+
+# Comandos útiles
+
+Ver dispositivos:
 
 ```bash
-sudo systemctl status docker
+docker compose run --rm flutter flutter devices
 ```
 
-### El contenedor tarda en iniciar
-
-Es normal durante la primera ejecución. Docker descarga la imagen base de Flutter y Flutter prepara el proyecto web.
-
-### Detener el contenedor
-
-Presione `Ctrl + C` en la terminal donde se está ejecutando Docker Compose.
-
-También puede detenerlo con:
+Ejecutar la aplicación:
 
 ```bash
-docker compose down
+docker compose run --rm flutter flutter run -d emulator-5554
 ```
+
+Obtener dependencias:
+
+```bash
+docker compose run --rm flutter flutter pub get
+```
+
+Verificar instalación:
+
+```bash
+docker compose run --rm flutter flutter doctor
+```
+
+---
+
+# Solución de problemas
+
+### Docker no inicia
+
+Verificar que Docker Desktop esté abierto.
+
+### El emulador no aparece
+
+Ejecutar:
+
+```bash
+adb devices
+```
+
+Si no aparece ningún dispositivo, reiniciar el emulador desde Android Studio.
+
+### Flutter no detecta el dispositivo
+
+Ejecutar:
+
+```bash
+docker compose run --rm flutter flutter devices
+```
+
+### La primera ejecución tarda mucho
+
+Es normal. Docker debe descargar la imagen de Flutter y preparar las dependencias necesarias.
+
+---
+
+# Nota
+
+Este proyecto fue creado únicamente con fines educativos para demostrar conceptos básicos de Flutter durante un workshop académico.

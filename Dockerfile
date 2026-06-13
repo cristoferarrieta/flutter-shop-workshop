@@ -1,6 +1,6 @@
 FROM ghcr.io/cirruslabs/flutter:stable
 
-WORKDIR /app
+WORKDIR /workspace
 
 COPY pubspec.yaml pubspec.lock ./
 RUN flutter pub get
